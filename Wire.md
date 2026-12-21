@@ -1,10 +1,10 @@
 # The Wire
 
-The wire is the main crate that connects the Eve online client to the server, and vice versa. Eve Online uses a proprietary binary serialization protocol codenamed Marshal (or `blue.Marshal`). Marshal is a method the client uses to encode and decode Python object graphs for local configuration files and network packets. The wire helps us realize this by handling decoding, encoding, compression, decompression, and more. It's essentially the method by which the client and server can communicate effectively.
+The wire is the main crate that translates between the Eve online client's data format and rust. Eve Online uses a proprietary binary serialization protocol named Marshal (or `blue.Marshal`). It is an extended version of Python's built-in `marshal` format. Marshal is a method the client uses to encode and decode Python object graphs for local configuration files and network messages. The wire helps us realize this by handling decoding, encoding, zero-compression, and more. It's essentially the method by which the client and server can communicate effectively.
 
 ## Messages
 
-A message is one complete marshalled value. It is usually in this format:
+A message is one complete marshalled value. It is in this format:
 
 ```
 0x7e header | shared-object count | one value (PyValue in our case)
@@ -27,7 +27,8 @@ But it gets complicated between each individual value.
 - Some values may be in the format `opcode | length | value`
 - Some values may be in a simpler format such as `opcode | value`
 - Some opcodes are meant to signify there is no data, so it might just be `opcode`
-- Some may contain lists or dictionary values. So it could be `opcode | length | value1 | value2` or `opcode | length | value | key | value | key`
+- Some may contain lists or dictionary values. So it could be `opcode | count | value1 | value2` or `opcode | count | value | key | value | key`
+  - Some lists or dictionaries do not contain a count, but rather end with a terminator.
 
 The opcode itself explains what the following message is, and thus the encoder and decoder act based on the opcode.
 
