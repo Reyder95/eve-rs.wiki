@@ -6,4 +6,4 @@ As I write crates and go through the phases of connectivity and development, I'l
 
 ### Table of Contents
 **Connections Between Client and Server**
-- wire - The messages that get sent between the client of Eve Online, and how the server receives them
+- [wire](https://github.com/Reyder95/eve-rs/wiki/Wire) - The messages that get sent between the client of Eve Online, and how the server receives them
