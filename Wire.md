@@ -35,3 +35,11 @@ The opcode itself explains what the following value is, and thus the encoder and
 You can see what each value expects by analyzing the encoder and decoder:
 - [encode.rs](https://github.com/Reyder95/eve-rs/blob/main/crates/wire/src/encode.rs)
 - [decode.rs](https://github.com/Reyder95/eve-rs/blob/main/crates/wire/src/decode.rs)
+
+## Zero Compression
+Eve has a proprietary format known as a *packed row*. Since Eve uses Microsoft SQL Server to handle much of its data, sending Python Dicts back and forth would keep repeating every column name in every row, and just be a hassle and waste a lot of data. Packed rows are a byte-focused way of avoiding that.
+
+The problem with packed rows is they send a *ton* of zero bytes (`00`). Zero-compression lets us remove all the zeros but includes a method to add them back and reconstruct the packed row in the result.
+
+You can check out the code for this here:
+- [zero_compression.rs](https://github.com/Reyder95/eve-rs/blob/main/crates/wire/src/zero_compression.rs)
