@@ -15,3 +15,16 @@ The wire's encoder takes rust data and creates a set of bytes in Eve's Marshal f
 There are many opcodes and PyValue types. You can find them in the following files.
 - [opcode.rs](https://github.com/Reyder95/eve-rs/blob/main/crates/wire/src/opcode.rs)
 - [value.rs](https://github.com/Reyder95/eve-rs/blob/main/crates/wire/src/value.rs)
+
+## Marshal Values (and PyValue)
+A marshal value is usually in the following format
+
+```
+opcode | value
+```
+
+But it gets complicated between each individual value. 
+- Some values may be in the format `opcode | length | value`
+- Some values may be in a simpler format such as `opcode | value`
+- Some opcodes are meant to signify there is no data, so it might just be `opcode`
+- Some may contain lists or dictionary values. So it could be `opcode | length | value1 | value2` or `opcode | length | value | key | value | key`
