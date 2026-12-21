@@ -30,7 +30,7 @@ But it gets complicated between each individual value.
 - Some may contain lists or dictionary values. So it could be `opcode | count | value1 | value2` or `opcode | count | value | key | value | key`
   - Some lists or dictionaries do not contain a count, but rather end with a terminator.
 
-The opcode itself explains what the following message is, and thus the encoder and decoder act based on the opcode.
+The opcode itself explains what the following value is, and thus the encoder and decoder act based on the opcode.
 
 You can see what each value expects by analyzing the encoder and decoder:
 - [encode.rs](https://github.com/Reyder95/eve-rs/blob/main/crates/wire/src/encode.rs)
