@@ -1,2 +1,2 @@
 Connectivity Between Server and Client
-- [text](url)
+- [wire](https://github.com/Reyder95/eve-rs/wiki/Wire)
