@@ -28,3 +28,7 @@ But it gets complicated between each individual value.
 - Some values may be in a simpler format such as `opcode | value`
 - Some opcodes are meant to signify there is no data, so it might just be `opcode`
 - Some may contain lists or dictionary values. So it could be `opcode | length | value1 | value2` or `opcode | length | value | key | value | key`
+
+You can see what each value expects by analyzing the encoder and decoder:
+- [encode.rs](https://github.com/Reyder95/eve-rs/blob/main/crates/wire/src/encode.rs)
+- [decode.rs](https://github.com/Reyder95/eve-rs/blob/main/crates/wire/src/decode.rs)
