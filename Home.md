@@ -7,3 +7,7 @@ As I write crates and go through the phases of connectivity and development, I'l
 ### Table of Contents
 **Methods Between Client and Server**
 - [wire](https://github.com/Reyder95/eve-rs/wiki/Wire) - The translation layer between our rust server, and the Eve Online client.
+
+**Tools**
+- [wiretap]() - A tool to test how the client sends and receives messages. It is put in between the client and server and intercepts messages to determine if what we've built will work.
+- [scale]() - A tool to test a large scale of bots across a multi-threaded architecture. Provides a lot of data which can be seen in [this summary](https://github.com/Reyder95/eve-rs/blob/main/notes/scale-prototype.md)
