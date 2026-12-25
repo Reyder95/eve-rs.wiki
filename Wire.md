@@ -45,11 +45,14 @@ You can check out the code for this here:
 - [zero_compression.rs](https://github.com/Reyder95/eve-rs/blob/main/crates/wire/src/zero_compression.rs)
 
 ## Reader
-In order to read bytes effectively, a Reader was built to read messages so the decoder can decode effectively without crashing.
+In order to read bytes effectively, a Reader was built to read messages so the decoder can decode without crashing.
 - It keeps its own place, so the decoder never has to keep track of that.
-- It makes bad input safe. The reader will throw Exceptions, which other parts of the code can use to handle them safely.
+- It makes bad input safe. The reader will return Errors, which other parts of the code can use to handle them safely.
 - It utilizes a `peek_u8` method that lets us look at the next byte without moving the position.
-- Carries the decoder's state, so it can handle things like `depth | shared | copied_values` across multiple levels of decoding.
+- Carries the decoder's state. So it can handle the following across multiple levels of decoding:
+  - depth - How deeply nested we are
+  - shared - Saved values that references copy from
+  - copied_values - How much copying references have done
 
 Check out the code for that here:
 - [reader.rs](https://github.com/Reyder95/eve-rs/blob/main/crates/wire/src/reader.rs)
