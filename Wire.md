@@ -60,7 +60,7 @@ Check out the code for that here:
 ## String Table
 A list of common strings sent as `0x11` and a number. This is a shared list that both sides (client and server) already know. It incorporates simple methods to retrieve a string at a particular index, or retrieve the index of a particular string.
 
-#### Note: A string table expects the value in 1-based notation. Which means, the array starts at 1, and goes up to length. As opposed to the array starting at 0, and going up to length - 1.
+**Note: A string table expects the value in 1-based notation. Which means, the array starts at 1, and goes up to length. As opposed to the array starting at 0, and going up to length - 1**
 
 
 You can check the code here:
