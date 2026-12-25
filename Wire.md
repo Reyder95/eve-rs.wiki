@@ -80,3 +80,6 @@ A compact way to send database rows. Packed Rows are used to send database infor
 Allows whoever receives it to read the descriptor and understand where each column is in the raw bytes received, instead of sending an opcode for every single entry in the set of database rows. It saves a lot of data. This is used in conjunction with zero compression to save even more data, before being decoded into something usable.
 
 It is also worth noting the descriptor is sent once, and then shared. So the descriptor isn't needed to be sent multiple times.
+
+Check it out here:
+[packed_row.rs](https://github.com/Reyder95/eve-rs/blob/main/crates/wire/src/packed_row.rs)
