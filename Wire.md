@@ -66,3 +66,17 @@ A list of common strings sent as `0x11` and a number. This is a shared list that
 You can check the code here:
 - [string_table.rs](https://github.com/Reyder95/eve-rs/blob/main/crates/wire/src/string_table.rs)
 
+## Packed Rows
+A compact way to send database rows. Packed Rows are used to send database information between client and server. It is in the following format
+
+```
+2a                  packed row opcode
+<descriptor>        the full descriptor the first time, or 1b <slot> after that
+<size>              how many packed bytes follow (1 byte, or ff and a 4-byte length)
+<packed bytes>      the fixed-size columns, zero-compressed
+<value> <value> ... one normal marshal value per string or bytes column
+```
+
+Allows whoever receives it to read the descriptor and understand where each column is in the raw bytes received, instead of sending an opcode for every single entry in the set of database rows. It saves a lot of data. This is used in conjunction with zero compression to save even more data, before being decoded into something usable.
+
+It is also worth noting the descriptor is sent once, and then shared. So the descriptor isn't needed to be sent multiple times.
