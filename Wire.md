@@ -82,4 +82,4 @@ Allows whoever receives it to read the descriptor and understand where each colu
 It is also worth noting the descriptor is sent once, and then shared. So the descriptor isn't needed to be sent multiple times.
 
 Check it out here:
-[packed_row.rs](https://github.com/Reyder95/eve-rs/blob/main/crates/wire/src/packed_row.rs)
+- [packed_row.rs](https://github.com/Reyder95/eve-rs/blob/main/crates/wire/src/packed_row.rs)
