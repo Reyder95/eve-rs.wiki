@@ -83,3 +83,10 @@ It is also worth noting the descriptor is sent once, and then shared. So the des
 
 Check it out here:
 - [packed_row.rs](https://github.com/Reyder95/eve-rs/blob/main/crates/wire/src/packed_row.rs)
+
+## Shared Objects
+A method of saving one object and being able to refer back to it at a later time. You can think of these like footnotes. *Give an object a specific number, refer back to that number whenever you want the object.*
+
+This is used a lot with Packed Rows. Where the descriptor is a Shared Object, and every row gets to look at the descriptor. The descriptor is written once and then saved to be viewed again when needed.
+
+**Note: It's important to understand, each message is isolated. Things do not persist between messages.**
