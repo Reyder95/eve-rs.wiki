@@ -14,3 +14,5 @@ Mailboxes and Timers are meant to simulate how Eve works with ticks and sending 
 - Once a "tick" executes, all mail that was executed will now be sent to the simulation.
 
 For example, five ships request jump. They get sent to the destination system's mailbox. The destination system adds them to its system immediately, but only once the tick is completed, do they physically jump and exist within that solar system in the simulation.
+
+The entire system is very useful when it comes to a multithreaded architecture. It's entirely **thread safe**. No two threads can ever change the same piece of data at the same time. Rust also enforces this as well, by locking a piece of data if a thread is already using it.
