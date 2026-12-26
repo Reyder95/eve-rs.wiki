@@ -16,3 +16,10 @@ Mailboxes and Timers are meant to simulate how Eve works with ticks and sending 
 For example, five ships request jump. They get sent to the destination system's mailbox. The destination system adds them to its system immediately, but only once the tick is completed, do they physically jump and exist within that solar system in the simulation.
 
 The entire system is very useful when it comes to a multithreaded architecture. It's entirely **thread safe**. No two threads can ever change the same piece of data at the same time. Rust also enforces this as well, by locking a piece of data if a thread is already using it.
+
+### Tokio
+Tokio enables multithreaded development through its task and scheduling systems. We can make every solar system their own task, and Tokio will spread those tasks across as many threads as able for the PC that is running it. Tasks that are waiting take very minimal resources, so it's quite efficient!
+
+Compared to NodeJS, Tokio can run its event loop across multiple threads, whereas Node only runs its main event loop on *one* thread. So this architecture can scale MUCH further, and be much more efficient!
+
+It's also very commonly used, and has a lot of support.
