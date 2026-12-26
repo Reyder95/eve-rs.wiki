@@ -95,7 +95,7 @@ Check out the code for that here:
 - [shared.rs](https://github.com/Reyder95/eve-rs/blob/main/crates/wire/src/shared.rs)
 
 ## zlib
-Most of the data the Eve client sends to the server arrives compressed. In order to decode such messages, we need to decompress it first. We use zlib for this.
+Most of the data the Eve client sends to the server arrives compressed. In order to decode such messages, we need to decompress them first. We use zlib for this.
 
 *zlib* is a general-purpose compression format, not specific to Eve. You can read more about it [here](https://github.com/madler/zlib). We use the [flate2](https://github.com/rust-lang/flate2-rs) crate to decompress via zlib.
 
