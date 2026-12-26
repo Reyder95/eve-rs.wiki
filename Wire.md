@@ -106,4 +106,16 @@ zlib compression makes itself known through the header byte. Instead of the norm
 You can check our implementation of this here:
 - [zlib.rs](https://github.com/Reyder95/eve-rs/blob/main/crates/wire/src/zlib.rs)
 
+## FrameBuffer
+The Eve client sends its messages over TCP. TCP can cut messages short, or send multiple messages through one message stream. The Frame Buffer allows us to "connect the dots" from broken messages into a full message that we can work with as normal.
+
+It covers the following scenarios:
+- Receiving half a message. The rest of the message would come at a later read.
+- Several messages being stuck together in one read.
+- An entire message, plus the start of the next one.
+
+You can check out how it does this here:
+- [frame.rs](https://github.com/Reyder95/eve-rs/blob/main/crates/wire/src/frame.rs)
+
+
 
