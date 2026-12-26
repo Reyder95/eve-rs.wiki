@@ -95,13 +95,15 @@ Check out the code for that here:
 - [shared.rs](https://github.com/Reyder95/eve-rs/blob/main/crates/wire/src/shared.rs)
 
 ## zlib
-Most of the data Eve sends to the server arrives compressed. In order to decode such messages, we need to decompress it first. We use zlib for this.
+Most of the data the Eve client sends to the server arrives compressed. In order to decode such messages, we need to decompress it first. We use zlib for this.
 
-*zlib* is a general-purpose compression format, not specific to Eve. You can read more about it [here](https://github.com/madler/zlib). We use the [flate2](https://github.com/rust-lang/flate2-rs) crate to do the compressing via zlib.
+*zlib* is a general-purpose compression format, not specific to Eve. You can read more about it [here](https://github.com/madler/zlib). We use the [flate2](https://github.com/rust-lang/flate2-rs) crate to decompress via zlib.
 
-zlib compression makes itself known through the bytes that get sent. The first byte is the normal marshal header `7e`, then zlib sends its own header `78`. So we can tell when a set of bytes need to be decompressed.
+zlib compression makes itself known through the header byte. Instead of the normal marshal header `7e`, it sends its own zlib header `78`.
 
 **Note: This is not the same as zero-compression. Zero-compression only focuses on the fixed-size bytes of one packed row. zlib handles compression across the entire message**
 
 You can check our implementation of this here:
 - [zlib.rs](https://github.com/Reyder95/eve-rs/blob/main/crates/wire/src/zlib.rs)
+
+
