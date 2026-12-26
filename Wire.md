@@ -109,6 +109,8 @@ You can check our implementation of this here:
 ## FrameBuffer
 The Eve client sends its messages over TCP. TCP can cut messages short, or send multiple messages through one message stream. The Frame Buffer allows us to "connect the dots" from broken messages into a full message that we can work with as normal.
 
+Every message is sent with its length in front, as a 4-byte little-endian number. The Frame Buffer collects bytes as they arrive and only sends back a message once all of it is there.
+
 It covers the following scenarios:
 - Receiving half a message. The rest of the message would come at a later read.
 - Several messages being stuck together in one read.
