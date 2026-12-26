@@ -132,6 +132,8 @@ This completes a process of
 
 `Client (in Python) sends byte data -> Server (in Rust) receives byte data -> FrameBuffer cuts out one message -> Decompress (if it starts with 78) -> Decode to PyValue -> Display as text`
 
+**Note: Display isn't part of the normal path. It's only added when someone needs to view logs of some kind.
+
 You can check out the code here:
 - [display.rs](https://github.com/Reyder95/eve-rs/blob/main/crates/wire/src/display.rs)
 
