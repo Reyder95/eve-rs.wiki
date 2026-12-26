@@ -55,3 +55,6 @@ To make a new recording
 ```
 cargo run -p wiretap -- record
 ```
+
+You can check out the recording code here:
+- [recording.rs](https://github.com/Reyder95/eve-rs/blob/main/tools/wiretap/src/recording.rs)
