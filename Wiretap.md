@@ -58,3 +58,30 @@ cargo run -p wiretap -- record
 
 You can check out the recording code here:
 - [recording.rs](https://github.com/Reyder95/eve-rs/blob/main/tools/wiretap/src/recording.rs)
+
+## Inspect
+The main location where we inspect the recordings. (The check and show from above when running the commands).
+
+### Check
+Runs our decoder against every message, grouping all the failures by failure type so we can easily analyze what went wrong.
+
+Example output:
+
+```
+708 messages: 705 decoded, 3 failed
+  UnknownOpcode(63): 2 messages, first is #41
+  UnexpectedEnd: 1 messages, first is #102
+```
+
+### Show
+Outputs every message, one line per message. 
+- Messages that fail don't stop the run, it'll just say that it cannot decode it due to a specific error
+- Long values have a hard limit of 1,000 characters. (You can use --full to turn this off)
+
+An example of an output line
+
+```
+#3           12 ms  server -> client  5
+```
+
+The wiretap passes data to our wire and decodes everything. This is essentially where everything "connects".
