@@ -90,3 +90,15 @@ A method of saving one object and being able to refer back to it at a later time
 This is used a lot with Packed Rows. Where the descriptor is a Shared Object, and every row gets to look at the descriptor. The descriptor is written once and then saved to be viewed again when needed.
 
 **Note: It's important to understand, each message is isolated. Things do not persist between messages.**
+
+## zlib
+Most of the data Eve sends to the server arrives compressed. In order to decode such messages, we need to decompress it first. We use zlib for this.
+
+*zlib* is a general-purpose compression format, not specific to Eve. You can read more about it [here](https://github.com/madler/zlib). We use the [flate2](https://github.com/rust-lang/flate2-rs) crate to do the compressing via zlib.
+
+zlib compression makes itself known through the bytes that get sent. The first byte is the normal marshal header `7e`, then zlib sends its own header `78`. So we can tell when a set of bytes need to be decompressed.
+
+You can check our implementation of this here:
+- [zlib.rs](https://github.com/Reyder95/eve-rs/blob/main/crates/wire/src/zlib.rs)
+
+**Note: This is not the same as zero-compression. Zero-compression only focuses on the fixed-size bytes of one packed row. zlib handles compression across the entire message**
