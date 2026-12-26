@@ -5,4 +5,8 @@ A middleman between the client and server. The wiretap lives [here](https://gith
 It catches messages that are made from the client to the server and lets us debug and test. It's not used in the main thing, as it's primarily a debugging tool.
 
 ## Relay
-For every connection it detects, it opens three threads. One main worker thread per connection, then two worker threads within; One is a thread from client to server, and the other is a thread from server to client. They read information in either direction to know what's happening and what to report.
+As mentioned before, the wiretap sits between the client and the server. The client connects to the wiretap, and the wiretap connects to the real server and passes every byte through unchanged, keeping a copy of each message.
+
+For every connection it accepts, it opens three threads. The first is the writer: it starts the other two, then saves everything they send it to the recording file. The other two each handle one direction, one from client to server, and one from server to client.
+
+Each direction thread forwards the bytes first, then uses its own FrameBuffer to cut them into whole messages. Each message is sent to the writer as a record: its direction, when it arrived, and the message itself.
