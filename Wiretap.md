@@ -43,3 +43,15 @@ Just for posterity, these are the reasons behind why it is in this format, and n
 - We are already receiving raw bytes from the message. JSON cannot hold raw bytes, so it'd have to display them as a string, or we'd have to convert them if we want them to be readable. It would add a *lot* of size to the file at the end, and would hardly be more readable.
 - Nothing changes the data in the process of recording. Because it's pure bytes, we're just writing exactly what is sent. No parsing is done.
 - No extra dependencies
+
+You can run a recording file through the following command:
+
+```
+cargo run -p wiretap -- [check | show] <filepath> [--full]
+```
+
+To make a new recording
+
+```
+cargo run -p wiretap -- record
+```
