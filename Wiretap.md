@@ -2,7 +2,7 @@
 
 A middleman between the client and server. The wiretap lives [here](https://github.com/Reyder95/eve-rs/tree/main/tools/wiretap/src).
 
-It catches messages that are made from the client to the server and lets us debug and test. It's not used in the main thing, as it's primarily a debugging tool.
+It catches messages that are made from the client to the server and lets us debug and test. It's not used in the main server, as it's primarily a debugging tool.
 
 ## Relay
 As mentioned before, the wiretap sits between the client and the server. The client connects to the wiretap, and the wiretap connects to the real server and passes every byte through unchanged, keeping a copy of each message.
