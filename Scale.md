@@ -23,3 +23,27 @@ Tokio enables multithreaded development through its task and scheduling systems.
 Compared to NodeJS, Tokio can run its event loop across multiple threads, whereas Node only runs its main event loop on *one* thread. So this architecture can scale MUCH further, and be much more efficient!
 
 It's also very commonly used, and has a lot of support.
+
+## The Simulation
+We build a tiny New Eden, multiple Solar Systems with jump gates between them. Each System has 9 spots, such as the sun, moons, planets, or gates. This is how we can simulate a ship "warping".
+
+Every ship at any time is in one of three states
+- AtSpot - On grid. Sees everyone there, counts down how long it stays
+- Warping - Between spots (going from point A to point B). Invisible, and sees nobody
+- Jumping - Going through a gate. Leaves at the end of the tick.
+
+### How a Tick operates
+- Moves every ship forward a second
+- Send jumpers
+- Send updates (most expensive part)
+- Count things (for the report)
+
+**View Changes** are also quite important. When a ship moves on or off grid, for each ship on that grid, there is a view change. So one ship warping into a grid of 50, means there's about 50 view changes. This is the part that can grow fast in crowded spots.
+
+### The Updates
+For each spot that contains activity, each tick the spot will build one list of events for that tick.
+- A full state for each ship that just landed
+- An order for each ship that changed course
+
+The updates are a big reason why crowded spots grow roughly by `ships * ships`. Which can be taxing exponentially. In the case of bots, you can limit this by incorporating solar system limits. And trying to move bots out when solar systems grow too large.
+
