@@ -120,16 +120,17 @@ You can check out how it does this here:
 - [frame.rs](https://github.com/Reyder95/eve-rs/blob/main/crates/wire/src/frame.rs)
 
 ## Display
-Lastly, in order for debugging to be easier and human readable, we the Display section handles outputting of PyValues in ways that make sense.
+Lastly, in order for debugging to be easier and human readable, the Display section handles outputting of PyValues in ways that make sense.
 
 For example
 - A PyBool of type `true` will output `True`.
 - A PyInteger of `43` will output `43`.
-- A PyDict will output `{{ dict_pairs }}` as it should.
+- A PyDict prints like a Python dict: `{b"a": 5}`
+- A packed row shows its column names: `Row(typeID=587, flag=True)`
 
 This completes a process of
 
-`Client (in Python) sends byte data -> Server (in Rust) receives byte data -> Decompress -> Decode to PyValue -> Output as PyValue`
+`Client (in Python) sends byte data -> Server (in Rust) receives byte data -> FrameBuffer cuts out one message -> Decompress (if it starts with 78) -> Decode to PyValue -> Display as text`
 
 You can check out the code here:
 - [display.rs](https://github.com/Reyder95/eve-rs/blob/main/crates/wire/src/display.rs)
