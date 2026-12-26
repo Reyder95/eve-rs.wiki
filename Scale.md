@@ -45,5 +45,11 @@ For each spot that contains activity, each tick the spot will build one list of 
 - A full state for each ship that just landed
 - An order for each ship that changed course
 
-The updates are a big reason why crowded spots grow roughly by `ships * ships`. Which can be taxing exponentially. In the case of bots, you can limit this by incorporating solar system limits. And trying to move bots out when solar systems grow too large.
+The updates are a big reason why crowded spots grow roughly by `ships * ships`. Which can be taxing exponentially. In the case of bots, you can limit this by incorporating solar system limits and trying to move bots out when solar systems grow too large.
+
+### Spawning
+Upon simulation start, ships are placed as if it's been going on for hours. Ships get placed mid-warp, or placed as if they've been midway through their stay at a particular spot.
+
+## Results
+For the results, please check [this](https://github.com/Reyder95/eve-rs/blob/main/notes/scale-prototype.md) out, as it will give a good idea on what performance you can expect with this architecture. Please keep in mind, this doesn't take into account server load, market load, etc. So the goal is to have a lot of headroom to work with.
 
